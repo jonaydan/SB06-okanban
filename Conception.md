@@ -57,7 +57,6 @@ Une user story est une phrase servant à expliquer une fonctionnalité, rédigé
 | Utilisateur | Supprimer un label | plus le voir |
 | Utilisateur | Associer un label à une carte | qualifier la carte |
 | Utilisateur | Dissocier un label à une carte | retirer la qualification de la carte |
-| Utilisateur | Modifier le titre d'une liste | pour corriger une erreur de saisie |
 
 ### Définition des rôles
 - Visisteur: Personne non connectée
@@ -68,12 +67,14 @@ Une user story est une phrase servant à expliquer une fonctionnalité, rédigé
 ### Zoning
 Un zoning est un schéma représentant la structure d'une page web. Il permet de définir les différentes zones de contenu et leur agencement.
 
-<!-- Mettre schéma zoning -->
+***Exemple:***
+![zooning](/images/zoning.drawio.png)
 
 ### Wireframe
 Un wireframe est une maquette basse fidélité d'une page web. Il permet de définir la structure, la hiérarchie et l'agencement des éléments d'une page.
 
-<!-- Mettre schéma wireframe -->
+***Exemple:***
+![zooning](/images/wireframe.drawio.png)
 
 ## Planification
 
@@ -85,3 +86,22 @@ Un wireframe est une maquette basse fidélité d'une page web. Il permet de déf
 - **In Progress**: Les user stories en cours de réalisation (Une tâche par dev à la fois)
 - **In Review**: Les user stories en cours de validation (Normalement, vérifié par quelqu'un d'autre)
 - **Done**: Les user stories terminées
+
+## MERISE
+Merise est une méthode d'analyse et de conception des systèmes d'information développée en France dans les années 1970. Particulièrement utilisée pour modéliser des bases de données et structurer des projets de dev de manière rigoureuse.
+
+### MCD (Modèle Conceptuel de Données)
+
+*Mots clés à retenir*
+- Entités
+- Attributs (propriétés des entités)
+- Discriminant (valeur unique comme un code ou un identifiant)
+- Associations (Liens entre plusieurs)
+- Cardinalités
+
+*Exemple de MCD sur MOCODO*
+```
+USER: client_number, name, password
+BUY, 11 ORDER, 0N USER
+ORDER: order_number, price
+```
