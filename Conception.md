@@ -74,7 +74,7 @@ Un zoning est un schéma représentant la structure d'une page web. Il permet de
 Un wireframe est une maquette basse fidélité d'une page web. Il permet de définir la structure, la hiérarchie et l'agencement des éléments d'une page.
 
 ***Exemple:***
-![zooning](/images/wireframe.drawio.png)
+![wireframe](/images/wireframe.drawio.png)
 
 ## Planification
 
@@ -92,16 +92,90 @@ Merise est une méthode d'analyse et de conception des systèmes d'information d
 
 ### MCD (Modèle Conceptuel de Données)
 
-*Mots clés à retenir*
+*Mots clés à retenir :*
 - Entités
 - Attributs (propriétés des entités)
 - Discriminant (valeur unique comme un code ou un identifiant)
 - Associations (Liens entre plusieurs)
 - Cardinalités
 
-*Exemple de MCD sur MOCODO*
+*Exemple de MCD sur MOCODO :*
 ```
 USER: client_number, name, password
 BUY, 11 ORDER, 0N USER
 ORDER: order_number, price
+```
+
+**MCD DE OKANBAN** (via MOCODO)
+
+```
+LIST: code list, title, position
+HAVE, 0N LIST, 11 CARD
+CARD: code card, content, position, color
+OWN, 0N CARD, 0N TAG
+TAG: code tag, name, color
+```
+
+**MLD (Modèle Logique de Données)**
+```
+list (
+    id,         -- identifiant entier généré automatiquement
+    title,      -- Chaîne de caractère
+    position    -- Entier positif
+)
+
+card (
+    id,         -- identifiant entier généré automatiquement
+    content     -- Chaîne de caractère
+    color       -- Chaîne de caractère (7 caractères) au format hexadécimal (#ffffff)
+    list_id #FK->list.id    -- entier clé étrangère
+)
+
+tag (
+    id,         -- identifiant entier généré automatiquement
+    name        -- Chaîne de caractère
+    color       -- Chaîne de caractère (7 caractères) au format hexadécimal (#ffffff)
+)
+
+card_has_tag (
+    id,                         -- identifiant entier généré automatiquement
+    tag_id      #FK->tag.id     -- entier clé étrangère
+    card_id     #FK->card.id    -- entier clé étrangère
+)
+```
+
+![mld](/images/mld.drawio.png)
+
+### MPD (Modèle Physique de Données)
+```sql
+
+CREATE TABLE list (
+    id          SERIAL PRIMARY KEY NOT NULL,
+    title       VARCHAR(255) NOT NULL,
+    position    INT NOT NULL
+)
+
+
+CREATE TABLE card (
+    id        SERIAL PRIMARY KEY NOT NULL,
+    content   TEXT NOT NULL,
+    color     VARCHAR(7),
+    position  INT NOT NULL,
+    list_id   INT NOT NULL,
+    FOREIGN KEY (list_id) REFERENCES list(id) ON DELETE CASCADE
+)
+
+CREATE TABLE tag (
+    id        SERIAL PRIMARY KEY NOT NULL,
+    name      VARCHAR(255) NOT NULL,
+    color     VARCHAR(7)
+)
+
+CREATE TABLE card_has_tag (
+    card_id     INT NOT NULL,
+    tag_id     INT NOT NULL,
+    PRIMARY KEY (card_id, tag_id)
+    FOREIGN KEY (card_id) REFERENCES card(id)
+    FOREIGN KEY (tag_id) REFERENCES tag(id)
+)
 ```
