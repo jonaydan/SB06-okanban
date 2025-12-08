@@ -179,3 +179,23 @@ CREATE TABLE card_has_tag (
     FOREIGN KEY (tag_id) REFERENCES tag(id)
 )
 ```
+
+### F.A.Q
+
+**Que fait ```PRIMARY KEY(card_id, tag_id)``` en BDD ?**
+
+Cette ligne de code définit simplement une règle (et pas un stockage) qui oblige la BDD à considérer la combinaison des deux IDs comme l’identifiant unique de chaque ligne.
+
+**Est-ce que ```card_id INT NOT NULL REFERENCES card(id)``` est valide pour déclarer une clé étrangère ?**
+
+Oui, vous pouvez soit écrire :
+```sql
+card_id INT NOT NULL,
+FOREIGN KEY (card_id) REFERENCES card(id)
+```
+
+Soit :
+
+```sql
+card_id INT NOT NULL REFERENCES card(id)
+```
