@@ -68,13 +68,13 @@ Une user story est une phrase servant à expliquer une fonctionnalité, rédigé
 Un zoning est un schéma représentant la structure d'une page web. Il permet de définir les différentes zones de contenu et leur agencement.
 
 ***Exemple:***
-![zooning](/images/zoning.drawio.png)
+![zooning](./images/zoning.drawio.png)
 
 ### Wireframe
 Un wireframe est une maquette basse fidélité d'une page web. Il permet de définir la structure, la hiérarchie et l'agencement des éléments d'une page.
 
 ***Exemple:***
-![wireframe](/images/wireframe.drawio.png)
+![wireframe](./images/wireframe.drawio.png)
 
 ## Planification
 
@@ -144,7 +144,7 @@ card_has_tag (
 )
 ```
 
-![mld](/images/mld.drawio.png)
+![mld](./images/mld.drawio.png)
 
 ### MPD (Modèle Physique de Données)
 ```sql
