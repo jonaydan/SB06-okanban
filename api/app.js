@@ -1,11 +1,12 @@
 import express from 'express'
 import "dotenv/config"
+import listRoutes from "./routes/list.routes.js"
 
 const PORT = process.env.PORT
 const app = express()
 
-app.get('/', (req, res) => {
-    res.send('Hello World')
-})
+// Appels à nos routes
+app.use(express.json())
+app.use('/lists', listRoutes)
 
 app.listen(PORT, () => console.log(`Server listening on PORT: ${PORT}`))
