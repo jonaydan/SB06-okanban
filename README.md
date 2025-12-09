@@ -13,6 +13,7 @@ On se base sur ce besoin client, et on souhaite faire l'analyse de ce besoin en 
 ## Théorie
 - [E01 Conception](./théorie/E01%20-%20Conception.md)
 - [E02 API](./théorie/E02%20-%20API.md)
+- [Mémo Associations sequelize](./théorie/MEMO%20-%20Associations%20sequelize.md)
 
 ## Enoncés
 
