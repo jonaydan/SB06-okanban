@@ -10,10 +10,15 @@
 
 On se base sur ce besoin client, et on souhaite faire l'analyse de ce besoin en vue de produire le `MCD` de l'application. **N'hésitez pas à créer une issue si vous souhaitez clarifier un point auprès du client**
 
-<!--
+## Théorie
+- [E01 Conception](./théorie/E01%20-%20Conception.md)
+- [E02 API](./théorie/E02%20-%20API.md)
+
 ## Enoncés
 
 - [E01](./énoncés/e01.md)
+
+<!--
 - [E02](./énoncés/e02.md)
 - [E03](./énoncés/e03.md)
 - [E04](./énoncés/e04.md)
