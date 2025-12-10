@@ -2,7 +2,7 @@
 GET http://localhost:3000/lists
 
 ### Récupération d'une liste par son id
-GET http://localhost:3000/lists/toto
+GET http://localhost:3000/lists/1
 
 ### Création d'une liste
 POST http://localhost:3000/lists
@@ -14,7 +14,7 @@ Content-Type: application/json
 }
 
 ### Mise à jour d'une liste
-PATCH http://localhost:3000/lists/1651951
+PATCH http://localhost:3000/lists/1
 Content-Type: application/json
 
 {

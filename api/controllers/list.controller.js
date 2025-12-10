@@ -22,6 +22,7 @@ export async function getById(req, res) {
     } catch(error) {
         res.status(500).json({error})
     }
+    
 }
 
 // Création d'une liste
