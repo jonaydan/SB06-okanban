@@ -1,12 +1,14 @@
 import { List } from '../models/index.js'
+import { StatusCodes } from 'http-status-codes'
 
 // Récupération de toutes les listes
-export async function getAll(req, res) {
+export async function getAll(req, res, next) {
     try {
         const lists = await List.findAll()
-        res.status(200).json(lists)
+        res.status(StatusCodes.OK).json(lists)
     } catch(error) {
-        res.status(500).json({error})
+        // res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
+        next()
     }
 }
 
@@ -18,20 +20,20 @@ export async function getById(req, res) {
         if(!list) {
             return res.status(404).json({error: "List not found"})
         }
-        res.status(200).json(list)
+        res.status(StatusCodes.OK).json(list)
     } catch(error) {
-        res.status(500).json({error})
+        res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
     }
-    
+
 }
 
 // Création d'une liste
 export async function create(req, res) {
     try {
         const list = await List.create(req.body)
-        res.status(200).json(list)
+        res.status(StatusCodes.OK).json(list)
     } catch (error) {
-        res.status(500).json({error})
+        res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
     }
 }
 
@@ -46,13 +48,13 @@ export async function updateById(req, res) {
         })
 
         if(updatedCount === 0) {
-            return res.status(404).json({error: "List not found"})
+            return res.status(StatusCodes.NOT_FOUND).json({error: "List not found"})
         }
 
         const updatedItem = updatedList[0]
-        res.status(200).json(updatedItem)
+        res.status(StatusCodes.OK).json(updatedItem)
     } catch (error) {
-        res.status(500).json({error})
+        res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
     }
 
 }
@@ -63,10 +65,10 @@ export async function deleteById(req, res) {
     try {
         const deletedCount = await List.destroy({where: {id}})
         if(deletedCount === 0) {
-            return res.status(404).json({error: "List not found"})
+            return res.status(StatusCodes.NOT_FOUND).json({error: "List not found"})
         }
-        res.status(200).json({message: `La liste ${id} a été supprimé avec succès`})
+        res.status(StatusCodes.OK).json({message: `La liste ${id} a été supprimé avec succès`})
     } catch(error) {
-        res.status(500).json({error})
+        res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
     }
 }

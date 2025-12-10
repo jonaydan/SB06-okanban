@@ -9,8 +9,8 @@ POST http://localhost:3000/lists
 Content-Type: application/json
 
 {
-    "title": "Top des meilleurs chocolats !",
-    "position": 4
+    "title": "Nouvelle liste",
+    "position": 5
 }
 
 ### Mise à jour d'une liste
@@ -22,4 +22,4 @@ Content-Type: application/json
 }
 
 ### Suppression d'une liste
-DELETE http://localhost:3000/lists/7
+DELETE http://localhost:3000/lists/12
