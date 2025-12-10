@@ -5,8 +5,8 @@
 - Cette route devrait prendre en paramètre un identifiant et un mot de passe :
 ```json
 {
-	"Identifiant": "string"
-	"Password": "quelque chose"
+	"Identifiant": "string",
+	"Password": "string"
 }
 ```
 
