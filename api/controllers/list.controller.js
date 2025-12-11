@@ -22,7 +22,7 @@ export async function getById(req, res) {
         }
         res.status(StatusCodes.OK).json(list)
     } catch(error) {
-        res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
+        next(error)
     }
 
 }
@@ -33,7 +33,7 @@ export async function create(req, res) {
         const list = await List.create(req.body)
         res.status(StatusCodes.OK).json(list)
     } catch (error) {
-        res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
+        next(error)
     }
 }
 
@@ -54,7 +54,7 @@ export async function updateById(req, res) {
         const updatedItem = updatedList[0]
         res.status(StatusCodes.OK).json(updatedItem)
     } catch (error) {
-        res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
+        next(error)
     }
 
 }
@@ -70,6 +70,6 @@ export async function deleteById(req, res) {
         }
         res.status(StatusCodes.OK).json({message: `La liste ${id} a été supprimé avec succès`})
     } catch(error) {
-        res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
+        next(error)
     }
 }
