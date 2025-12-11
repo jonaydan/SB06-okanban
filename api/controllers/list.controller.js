@@ -2,13 +2,13 @@ import { List } from '../models/index.js'
 import { StatusCodes } from 'http-status-codes'
 
 // Récupération de toutes les listes
-export async function getAll(req, res, next) {
+export async function getAll(_req, res, next) {
     try {
         const lists = await List.findAll()
         res.status(StatusCodes.OK).json(lists)
     } catch(error) {
         // res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({error})
-        next()
+        next(error)
     }
 }
 
@@ -62,6 +62,7 @@ export async function updateById(req, res) {
 // Suppression d'une liste
 export async function deleteById(req, res) {
     const id = req.params.id
+
     try {
         const deletedCount = await List.destroy({where: {id}})
         if(deletedCount === 0) {

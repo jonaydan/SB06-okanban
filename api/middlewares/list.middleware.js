@@ -6,7 +6,7 @@ export function validateListCreation(req, res, next) {
     // Schéma JOI
     const createListSchema = Joi.object({
         title: Joi.string().required(),
-        position: Joi.number().required()
+        position: Joi.number().integer().required()
     })
 
     // Validation du Schéma

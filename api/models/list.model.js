@@ -7,7 +7,7 @@ const List = sequelize.define(
   {
     title: {
       type: DataTypes.STRING(255),
-      allowNull: false,
+      allowNull: false
     },
     position: {
       type: DataTypes.INTEGER,

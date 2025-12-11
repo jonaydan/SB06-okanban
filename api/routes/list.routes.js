@@ -5,7 +5,7 @@ import { validateListCreation, validateListUpdate } from '../middlewares/list.mi
 
 const router = express.Router()
 
-// Mes routes
+// Mes routes pour les lists
 router.get('/', getAll) // Récupération de toutes les listes
 router.get('/:id', validateId, getById) // Récupération d'une liste précise 
 router.post('/', validateListCreation, create) // Création d'une liste
