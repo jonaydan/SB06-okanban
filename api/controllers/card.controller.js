@@ -59,20 +59,18 @@ export async function create(req, res, next) {
 export async function update(req, res, next) {
     const id = parseInt(req.params.id)
 
-    const [ updatedCount, updatedCard ] = await Card.update(req.body, {
-        where: {id},
-        returning: true
-    })
-
-    if(updatedCount === 0) {
-        return res.status(StatusCodes.NOT_FOUND).json({error: "Card not found"})
-    }
-
-    const updatedItem = updatedCard[0]
-    res.status(StatusCodes.OK).json(updatedItem)
-
     try {
+        const [ updatedCount, updatedCard ] = await Card.update(req.body, {
+            where: {id},
+            returning: true
+        })
 
+        if(updatedCount === 0) {
+            return res.status(StatusCodes.NOT_FOUND).json({error: "Card not found"})
+        }
+
+        const updatedItem = updatedCard[0]
+        res.status(StatusCodes.OK).json(updatedItem)
     } catch (error) {
         next(error)
     }
