@@ -13,14 +13,16 @@ export function validateId(req, res, next) {
 
 // Gestion des erreurs 500
 export function errorHandler(err, req, res, next) {
-    
+    // On ne rappelle pas next() ici : après avoir envoyé la réponse,
+    // appeler next() déclenche une erreur « Cannot set headers after they are sent ».
+    if (res.headersSent) {
+        return next(err)
+    }
+
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
         error: true,
-        message: err.message,
-        details: err.stack
+        message: err.message
     })
-
-    next()
 }
 
 // Gestion des erreurs 400

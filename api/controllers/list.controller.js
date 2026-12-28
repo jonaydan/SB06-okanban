@@ -13,7 +13,7 @@ export async function getAll(_req, res, next) {
 }
 
 // Récupération d'une seule liste
-export async function getById(req, res) {
+export async function getById(req, res, next) {
 
     try {
         const list = await List.findByPk(req.params.id)
@@ -28,7 +28,7 @@ export async function getById(req, res) {
 }
 
 // Création d'une liste
-export async function create(req, res) {
+export async function create(req, res, next) {
     try {
         const list = await List.create(req.body)
         res.status(StatusCodes.OK).json(list)
@@ -38,7 +38,7 @@ export async function create(req, res) {
 }
 
 // Mise à jour d'une liste
-export async function updateById(req, res) {
+export async function updateById(req, res, next) {
     const id = req.params.id
 
     try {
@@ -60,7 +60,7 @@ export async function updateById(req, res) {
 }
 
 // Suppression d'une liste
-export async function deleteById(req, res) {
+export async function deleteById(req, res, next) {
     const id = req.params.id
 
     try {
